@@ -1,0 +1,290 @@
+/* Shared Subpages Stylesheet — matches Bambuk editorial system */
+
+.subpage-hero {
+  background-color: var(--light1-100);
+  padding-top: clamp(92px, 8.5vw, 180px);
+}
+
+.subpage-hero[data-theme="dark"] {
+  background-color: var(--color-primary-bg);
+  color: var(--color-light1-100);
+}
+
+.subpage-hero .container {
+  padding-top: clamp(28px, 3vw, 64px);
+  padding-bottom: clamp(32px, 3.5vw, 72px);
+  row-gap: clamp(20px, 2.2vw, 48px);
+}
+
+.subpage-kicker {
+  color: var(--color-grey-100);
+  font-size: var(--font-8);
+  letter-spacing: 0.01em;
+}
+
+.subpage-hero[data-theme="dark"] .subpage-kicker {
+  color: var(--color-active-green-20);
+}
+
+.subpage-section {
+  background-color: var(--light1-100);
+}
+
+.subpage-section[data-theme="dark"] {
+  background-color: var(--color-primary-bg);
+  color: var(--color-light1-100);
+}
+
+.subpage-section[data-theme="tinted"] {
+  background-color: var(--color-secondary-bg);
+}
+
+.subpage-section .container {
+  padding-block: clamp(32px, 3.8vw, 84px);
+  row-gap: clamp(24px, 2.4vw, 56px);
+}
+
+.subpage-section--border-top {
+  border-top: 1px solid rgba(25, 47, 24, 0.12);
+}
+
+.subpage-section[data-theme="dark"] .subpage-section--border-top,
+.subpage-section--border-top-dark {
+  border-top: 1px solid rgba(250, 251, 250, 0.14);
+}
+
+/* Filter chips */
+.subpage-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.subpage-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: var(--font-8);
+  font-weight: 500;
+  background-color: var(--color-secondary-bg);
+  color: var(--color-dark1-100);
+  border: 1px solid rgba(25, 47, 24, 0.12);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  cursor: pointer;
+}
+
+.subpage-chip:hover {
+  border-color: var(--color-dark1-100);
+}
+
+.subpage-chip.active {
+  background-color: var(--color-active-green);
+  border-color: var(--color-active-green);
+  color: var(--color-dark1-100);
+}
+
+/* Portfolio & Blog asymmetric grids */
+.subpage-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 2.5vw, 56px) clamp(16px, 1.5vw, 36px);
+}
+
+.subpage-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2vw, 48px) clamp(16px, 1.4vw, 32px);
+}
+
+.subpage-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 1.5vw, 32px);
+}
+
+@media (max-width: 1080px) {
+  .subpage-grid-3,
+  .subpage-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .subpage-grid-2,
+  .subpage-grid-3,
+  .subpage-grid-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Case Study Card */
+.portfolio-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.portfolio-card-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: var(--color-secondary-bg);
+}
+
+.portfolio-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portfolio-card:hover .portfolio-card-media img {
+  transform: scale(1.04);
+}
+
+.portfolio-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--color-grey-100);
+  font-size: var(--font-8);
+}
+
+/* Feature / Pillar Cards */
+.pillar-card {
+  padding: clamp(20px, 2vw, 40px);
+  border-radius: 6px;
+  background-color: var(--color-secondary-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+[data-theme="dark"] .pillar-card {
+  background-color: rgba(250, 251, 250, 0.06);
+  border: 1px solid rgba(250, 251, 250, 0.1);
+}
+
+/* Solution FAQ Accordion */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.faq-item {
+  border-bottom: 1px solid rgba(25, 47, 24, 0.16);
+}
+
+.faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: clamp(18px, 1.8vw, 32px);
+  text-align: left;
+  cursor: pointer;
+}
+
+.faq-body {
+  padding-bottom: clamp(18px, 1.8vw, 32px);
+  color: var(--color-grey-100);
+  max-width: 72ch;
+}
+
+/* Team card */
+.team-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.team-card-thumb {
+  aspect-ratio: 1;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: var(--color-secondary-bg);
+}
+
+.team-card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Case Study Hero Visual */
+.case-hero-media {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: var(--color-primary-bg);
+}
+
+.case-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Legal Prose */
+.legal-prose {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 76ch;
+}
+
+.legal-prose h2 {
+  margin-top: 16px;
+}
+
+.legal-prose p,
+.legal-prose li {
+  color: var(--color-dark2-100);
+  line-height: 1.6;
+}
+
+/* Advent gift grid */
+.advent-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 1.5vw, 32px);
+}
+
+@media (max-width: 900px) {
+  .advent-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .advent-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.advent-card {
+  padding: clamp(20px, 2vw, 36px);
+  border-radius: 8px;
+  background-color: rgba(250, 251, 250, 0.06);
+  border: 1px solid rgba(206, 247, 159, 0.25);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 220px;
+  transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.advent-card.opened {
+  background-color: var(--color-active-green);
+  color: var(--color-dark1-100);
+  border-color: var(--color-active-green);
+}
+
+.advent-card:hover {
+  transform: translateY(-4px);
+}
